@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Multi-Agent Web Crawler — Index, search, and monitor web crawl jobs in real-time.">
+  <title>Multi-Agent Web Crawler — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- ─── Header ─────────────────────────────────────────── -->
+  <header id="main-header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <h1>Multi-Agent Crawler</h1>
+        <span class="version-badge">v2.0</span>
+      </div>
+      <div class="connection-status" id="connection-status">
+        <span class="status-dot"></span>
+        <span class="status-text">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── System Status Bar ──────────────────────────────── -->
+  <section id="status-bar" class="glass-panel">
+    <div class="status-grid">
+      <div class="status-card" id="stat-queue">
+        <div class="stat-label">Queue Depth</div>
+        <div class="stat-value" id="queue-depth">0</div>
+        <div class="stat-bar"><div class="stat-bar-fill" id="queue-bar"></div></div>
+      </div>
+      <div class="status-card" id="stat-fetches">
+        <div class="stat-label">Active Fetches</div>
+        <div class="stat-value" id="active-fetches">0<span class="stat-max">/ 10</span></div>
+        <div class="stat-bar"><div class="stat-bar-fill" id="fetch-bar"></div></div>
+      </div>
+      <div class="status-card" id="stat-indexed">
+        <div class="stat-label">Pages Indexed</div>
+        <div class="stat-value" id="pages-indexed">0</div>
+        <div class="stat-sub" id="indexer-rate"></div>
+      </div>
+      <div class="status-card" id="stat-engine">
+        <div class="stat-label">Engine Status</div>
+        <div class="stat-value status-label" id="engine-status">Idle</div>
+        <div class="stat-sub" id="rate-limit-info"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Main Content ───────────────────────────────────── -->
+  <main>
+    <div class="panels">
+      <!-- ─── Index Panel ──────────────────────────────── -->
+      <section class="panel glass-panel" id="index-panel">
+        <div class="panel-header">
+          <h2>🕷️ Start Crawl</h2>
+        </div>
+        <form id="index-form" class="index-form">
+          <div class="form-group">
+            <label for="url-input">Target URL</label>
+            <input type="url" id="url-input" placeholder="https://example.com" required autocomplete="url">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="depth-input">Max Depth</label>
+              <div class="depth-selector">
+                <button type="button" class="depth-btn" id="depth-minus">−</button>
+                <input type="number" id="depth-input" value="2" min="0" max="10" required>
+                <button type="button" class="depth-btn" id="depth-plus">+</button>
+              </div>
+            </div>
+            <button type="submit" id="start-crawl-btn" class="btn-primary">
+              <span class="btn-text">Start Crawling</span>
+              <span class="btn-icon">→</span>
+            </button>
+          </div>
+          <div id="index-feedback" class="feedback"></div>
+        </form>
+      </section>
+
+      <!-- ─── Search Panel ─────────────────────────────── -->
+      <section class="panel glass-panel" id="search-panel">
+        <div class="panel-header">
+          <h2>🔍 Search</h2>
+        </div>
+        <div class="search-form">
+          <div class="search-input-wrap">
+            <input type="text" id="search-input" placeholder="Search indexed pages…" autocomplete="off">
+            <button id="search-btn" class="btn-primary btn-search" type="button">Search</button>
+          </div>
+          <div id="search-info" class="search-info"></div>
+        </div>
+        <div id="search-results" class="search-results"></div>
+      </section>
+    </div>
+
+    <!-- ─── Jobs Panel ───────────────────────────────────── -->
+    <section class="panel glass-panel" id="jobs-panel">
+      <div class="panel-header">
+        <h2>📋 Crawl Jobs</h2>
+        <button id="refresh-jobs-btn" class="btn-ghost" type="button">↻ Refresh</button>
+      </div>
+      <div id="jobs-list" class="jobs-list">
+        <div class="empty-state">No crawl jobs yet. Start one above!</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─── Footer ─────────────────────────────────────────── -->
+  <footer>
+    <p>Multi-Agent Web Crawler v2.0 — Built with a multi-agent AI workflow</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

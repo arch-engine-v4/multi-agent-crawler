@@ -1,0 +1,18 @@
+{
+  "name": "multi-agent-web-crawler",
+  "version": "2.0.0",
+  "description": "Web crawler with index and search capabilities, built using a multi-agent AI workflow",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "sql.js": "^1.11.0",
+    "cheerio": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
